@@ -7,17 +7,18 @@
 | `index.html` | вся страница: проекты, резюме, контакты |
 | `style.css` | стили, светлая и тёмная тема |
 | `404.html` | страница «не найдено» |
-| `_headers` | заголовки безопасности для Cloudflare Pages (CSP и т. д.) |
+| `_headers` | заголовки безопасности (CSP и т. д.) |
+| `wrangler.jsonc`, `.assetsignore` | что Cloudflare раздаёт как сайт, а что нет |
 | `.github/workflows/check.yml` | проверка HTML и ссылок на каждый пуш и PR |
 
 ## Как поменять текст
 
-Правишь `index.html`, открываешь его в браузере локально, пушишь. Cloudflare Pages сам выкатит новую версию за минуту.
+Правишь `index.html`, открываешь его в браузере локально, пушишь. Cloudflare сам выкатит новую версию за минуту.
 
 Безопасный путь: правки в отдельной ветке → PR → дождаться зелёной проверки `check` и превью от Cloudflare → merge в `main`.
 
-## Деплой (один раз)
+## Деплой
 
-Cloudflare → Workers & Pages → Create → Pages → Connect to Git → этот репозиторий.
-Framework preset: None, build command: пусто, output directory: `/`.
-Потом Custom domains → `fearadept.com`.
+Cloudflare Workers со статичными файлами, подключён к этому репозиторию: каждый пуш в `main` выкатывается сам.
+Что раздаётся — `wrangler.jsonc`, что НЕ раздаётся (служебные файлы) — `.assetsignore`.
+Домен: Workers → fearadept-site → Settings → Domains & Routes → `fearadept.com`.

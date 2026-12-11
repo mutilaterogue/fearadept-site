@@ -1,0 +1,11 @@
+// Конфиг Cloudflare Workers: сайт — только статичные файлы, без кода воркера
+{
+  "name": "fearadept-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    // раздаём корень репозитория; что НЕ раздавать — в .assetsignore
+    "directory": ".",
+    // несуществующая страница -> 404.html с кодом 404
+    "not_found_handling": "404-page"
+  }
+}
