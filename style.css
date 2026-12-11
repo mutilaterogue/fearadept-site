@@ -32,7 +32,7 @@ body {
 }
 
 .wrap {
-  max-width: 46rem;
+  max-width: 60rem;
   margin: 0 auto;
   padding-inline: 16px;
 }
@@ -51,14 +51,14 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-
 .skip:focus { left: 8px; }
 
 /* Шапка */
-.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--rule); }
+.hero { padding: 64px 0 48px; border-bottom: 1px solid var(--rule); }
 .hello { margin: 0 0 20px; color: var(--muted); }
 h1 {
   margin: 0;
-  font: 600 clamp(2rem, 6vw, 3.25rem)/1.12 var(--serif);
+  font: 600 clamp(2.5rem, 7vw, 4rem)/1.05 var(--serif);
   letter-spacing: -0.01em;
 }
-.lead { margin: 24px 0 0; font-size: 1.125rem; color: var(--muted); max-width: 38rem; }
+.lead { margin: 16px 0 0; font-size: 1.25rem; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; }
 .links a { font-weight: 600; }
 
@@ -70,14 +70,20 @@ h2 {
 }
 h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; }
 
-/* Проекты: главный элемент — строка «Проверено» */
+/* Проекты: сетка карточек, главный элемент - строка "Проверено" */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 32px 28px;
+}
 .project {
-  padding: 24px 0;
-  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
 }
 .project p { margin: 10px 0 0; }
 .check {
-  padding: 12px 16px;
+  padding: 8px 12px;
+  font-size: 0.9375rem;
   background: var(--surface);
   border-left: 4px solid var(--accent);
 }
@@ -103,11 +109,13 @@ h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; }
 .timeline .when { margin: 0 0 4px; }
 .where { color: var(--muted); }
 
-.skills-title { margin: 24px 0 12px; }
+.cv { display: grid; grid-template-columns: 1fr; gap: 24px 48px; }
+@media (min-width: 800px) { .cv { grid-template-columns: 1fr 1fr; } }
+.skills-title { margin: 0 0 12px; }
 .skills { margin: 0; }
 .skills div {
   display: grid;
-  grid-template-columns: 11rem 1fr;
+  grid-template-columns: 9.5rem 1fr;
   gap: 16px;
   padding: 8px 0;
   border-top: 1px solid var(--rule);
