@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Роман — DevOps-инженер</title>
+  <meta name="description" content="Роман, DevOps-инженер из Бишкека: инфраструктура как код на Proxmox, Terraform, Ansible, GitLab CI, Kubernetes, мониторинг.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">К проектам</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="hello">Роман, DevOps-инженер, Бишкек</p>
+      <h1>Инфраструктура, которую можно пересобрать из&nbsp;git и&nbsp;которая переживает падение узла.</h1>
+      <p class="lead">Описываю серверы кодом, автоматизирую выкладку и мониторинг, а потом проверяю: роняю узлы, пушу неподписанные коммиты, вешаю сервисы — и смотрю, что система делает сама.</p>
+      <nav class="links" aria-label="Контакты">
+        <a href="https://github.com/mutilaterogue">GitHub</a>
+        <a href="#cv">Резюме</a>
+        <a href="#contact">Связаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects" class="wrap">
+      <h2>Проекты</h2>
+
+      <article class="project">
+        <h3>Офисная инфраструктура как код</h3>
+        <p>Proxmox-хост с десятком контейнеров и ВМ: файлы, мониторинг, SSO, видеонаблюдение, внутренние сервисы. Машины создаёт Terraform, настраивает Ansible, выкатывает GitLab CI — и только те роли, чьи файлы изменились в коммите. Все секреты в одном зашифрованном vault, адреса — в одном инвентаре.</p>
+        <p class="check"><span>Проверено:</span> сервер принимает только коммиты, подписанные разрешённым GPG-ключом; неподписанный пуш отклоняется хуком.</p>
+        <p class="stack">Proxmox · Terraform · Ansible · GitLab CI · ansible-vault · GPG</p>
+      </article>
+
+      <article class="project">
+        <h3>Единый вход и самовосстановление сервисов</h3>
+        <p>Keycloak и одна переиспользуемая роль oauth2-proxy закрывают пять внутренних веб-сервисов. К каждому прокси подключается watchdog: если сервис за ним перестал отвечать, он перезапускает его — с паузой после старта и лимитом перезапусков в сутки, чтобы не устроить петлю.</p>
+        <p class="check"><span>Проверено:</span> на специально зависшем сервере — перезапуск после двух неудачных проверок, алерт в Telegram, при превышении лимита — «нужен человек».</p>
+        <p class="stack">Keycloak · oauth2-proxy · systemd · Bash</p>
+      </article>
+
+      <article class="project">
+        <h3>Мониторинг с собственными сборщиками</h3>
+        <p>Prometheus и Grafana, плюс свои сборщики метрик для того, что из коробки не видно: состояние RAID, почта, принтеры, камеры, сроки продления доменов, установленные обновления. Алерты и утренняя сводка приходят в Telegram.</p>
+        <p class="check"><span>Проверено:</span> каждый сборщик пишет метрику в textfile node_exporter, на неё есть правило алерта.</p>
+        <p class="stack">Prometheus · Grafana · node_exporter · Python · Bash</p>
+      </article>
+
+      <article class="project">
+        <h3>Kubernetes-лаборатория</h3>
+        <p>Четыре ВМ из Terraform, Ansible ставит RKE2 и Rancher и подключает кластер из трёх узлов. MetalLB раздаёт общий виртуальный IP для ingress, приложение публикуется через Traefik.</p>
+        <p class="check"><span>Проверено:</span> drain и перезагрузка узлов без простоя; при отключении узла виртуальный IP переезжает на соседний.</p>
+        <p class="stack">RKE2 · Rancher · Helm · MetalLB · Traefik · Terraform · Ansible</p>
+      </article>
+
+      <article class="project">
+        <h3>Бот уведомлений из почты в Telegram</h3>
+        <p>Python-сервис читает почтовый ящик, разбирает письма от регулятора вместе с вложениями, отсеивает то, что к компании не относится, и присылает карточки в рабочую группу. Перенесён на офисный сервер ролью Ansible, секреты — в vault, работает под изолированным пользователем systemd.</p>
+        <p class="check"><span>Проверено:</span> режим сухого прогона показывает, что было бы отправлено, ничего не отправляя.</p>
+        <p class="stack">Python · IMAP · Telegram Bot API · systemd · Ansible</p>
+      </article>
+    </section>
+
+    <section id="cv" class="wrap">
+      <h2>Резюме</h2>
+
+      <ol class="timeline">
+        <li>
+          <p class="when">ноябрь 2026 — сейчас</p>
+          <h3>Junior DevOps-инженер</h3>
+          <p class="where">Процессинговая компания, удалённо</p>
+          <p>Инфраструктура на 175+ ВМ, Kubernetes под управлением Rancher, GitLab, корпоративный VPN.</p>
+        </li>
+        <li>
+          <p class="when">октябрь 2025 — сейчас</p>
+          <h3>IT-специалист, и.о. технического директора</h3>
+          <p class="where">Платёжная компания, Бишкек</p>
+          <p>Единственный IT-специалист: серверы, сеть, доступы, мониторинг. Перевёл офисную инфраструктуру на код (проекты выше), настроил репликацию PostgreSQL в продакшене.</p>
+        </li>
+        <li>
+          <p class="when">образование</p>
+          <h3>Колледж: системное администрирование, монтаж ЛВС</h3>
+          <p>Сертификат по кибербезопасности.</p>
+        </li>
+      </ol>
+
+      <h3 class="skills-title">Чем работаю</h3>
+      <dl class="skills">
+        <div><dt>Виртуализация</dt><dd>Proxmox VE, LXC, KVM</dd></div>
+        <div><dt>Как код</dt><dd>Terraform, Ansible, GitLab CI, Git</dd></div>
+        <div><dt>Контейнеры</dt><dd>Docker, Kubernetes (RKE2), Rancher, Helm</dd></div>
+        <div><dt>Мониторинг</dt><dd>Prometheus, Grafana, node_exporter</dd></div>
+        <div><dt>Доступ и сеть</dt><dd>Keycloak, oauth2-proxy, WireGuard, iptables</dd></div>
+        <div><dt>Данные</dt><dd>PostgreSQL, репликация</dd></div>
+        <div><dt>Скрипты</dt><dd>Bash, Python</dd></div>
+        <div><dt>Система</dt><dd>Debian / Linux, systemd</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact" class="wrap">
+      <h2>Связаться</h2>
+      <p>Открыт к работе DevOps- или системным инженером, удалённо.</p>
+      <p class="links"><a href="https://github.com/mutilaterogue">github.com/mutilaterogue</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>fearadept.com · статичная страница без скриптов, собирается из git</p>
+  </footer>
+</body>
+</html>

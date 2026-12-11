@@ -1,0 +1,27 @@
+# Проверка сайта на каждый пуш и PR: валидный HTML и нет битых ссылок
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Валидатор HTML: незакрытые теги, дубли id, ошибки атрибутов
+      - name: Проверка HTML
+        run: npx --yes html-validate@8 index.html 404.html
+
+      # Битые ссылки: внутренние (#якоря, файлы) и внешние
+      - name: Проверка ссылок
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --include-fragments index.html 404.html
+          fail: true
